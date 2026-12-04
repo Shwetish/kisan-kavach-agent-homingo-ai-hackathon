@@ -33,108 +33,99 @@ UI_TEXT: dict[str, dict[str, str]] = {
         "subtitle": "Human-in-the-loop distress triage, scheme guidance & crisis support (Prototype)",
         "language_label": "Select Language / भाषा निवडा / भाषा चुनें",
         "helpline_banner": "24/7 Support: Tele-MANAS 14416 (Mental Health) | Kisan Call Center 1800-180-1551",
-        "run_agent": "🚀 Run 3-Step Kisan Kavach Agent",
-        "run_custom": "🧪 Evaluate Custom Scenario",
-        "olostep_key": "OLOSTEP_API_KEY (Optional)",
-        "olostep_toggle": "Fetch live web updates via Olostep (uses credits)",
+        "run_agent": "🚀 Check Relief & Support Options",
+        "run_custom": "🧪 Check Custom Farm Situation",
+        "olostep_toggle": "Fetch fresh online scheme & mandi updates (uses web credits)",
         "region_note": "Note: Current scheme rules are tailored to Maharashtra/India; crisis numbers shown apply to India unless localized.",
-        "live_web_heading": "🌐 Live Web Grounding (Olostep)",
+        "live_web_heading": "🌐 Latest Web Updates",
     },
     "mr": {
         "app_title": "🌾 किसान कवच — शेतकरी तणाव ओळख व मदत प्रणाली",
         "subtitle": "मानवी देखरेखीखाली तणाव तपासणी, योजना मार्गदर्शन व तातडीची मदत (नमुना आवृत्ती)",
         "language_label": "भाषा निवडा / Select Language",
         "helpline_banner": "२४x७ मदत: टेली-मानस १४४१६ | किसान कॉल सेंटर १८००-१८०-१५५१",
-        "run_agent": "🚀 ३-टप्प्यांची किसान कवच तपासणी सुरू करा",
-        "run_custom": "🧪 सानुकूल परिस्थिती तपासा",
-        "olostep_key": "OLOSTEP_API_KEY (पर्यायी)",
-        "olostep_toggle": "Olostep वरून थेट वेब माहिती घ्या (क्रेडिट वापरते)",
+        "run_agent": "🚀 मदत व योजना माहिती तपासा",
+        "run_custom": "🧪 सानुकूल शेती परिस्थिती तपासा",
+        "olostep_toggle": "नवीनतम ऑनलाइन योजना व बाजार माहिती घ्या (क्रेडिट वापरते)",
         "region_note": "नोंद: सद्य योजना माहिती प्रामुख्याने महाराष्ट्र/भारतासाठी आहे; आपत्कालीन क्रमांक स्थानिक नियमांनुसार बदलू शकतात.",
-        "live_web_heading": "🌐 थेट वेब माहिती (Olostep)",
+        "live_web_heading": "🌐 ताजी वेब माहिती",
     },
     "hi": {
         "app_title": "🌾 किसान कवच — किसान संकट पहचान व सहायता एजेंट",
         "subtitle": "मानवी निगरानी के साथ संकट आकलन, योजना मार्गदर्शन और सहायता (प्रोटोटाइप)",
         "language_label": "भाषा चुनें / Select Language",
         "helpline_banner": "24x7 सहायता: टेली-मानस 14416 | किसान कॉल सेंटर 1800-180-1551",
-        "run_agent": "🚀 3-चरणीय किसान कवच जांच चलाएं",
+        "run_agent": "🚀 सहायता व योजना विकल्प देखें",
         "run_custom": "🧪 कस्टम स्थिति की जांच करें",
-        "olostep_key": "OLOSTEP_API_KEY (वैकल्पिक)",
-        "olostep_toggle": "Olostep से लाइव वेब अपडेट लें (क्रेडिट का उपयोग होगा)",
+        "olostep_toggle": "ताज़ा ऑनलाइन योजना व मंडी जानकारी लें (क्रेडिट का उपयोग होगा)",
         "region_note": "नोट: वर्तमान योजना नियम महाराष्ट्र/भारत के लिए हैं; आपातकालीन नंबर क्षेत्र के अनुसार अलग हो सकते हैं।",
-        "live_web_heading": "🌐 लाइव वेब जानकारी (Olostep)",
+        "live_web_heading": "🌐 ताज़ा वेब जानकारी",
     },
     "ta": {
         "app_title": "🌾 கிசான் கவாச் — விவசாய நெருக்கடி & உதவி முகவர்",
         "subtitle": "மனித வழிகாட்டுதலுடன் கூடிய நெருக்கடி மதிப்பீடு மற்றும் திட்ட வழிகாட்டுதல் (முன்மாதிரி)",
         "language_label": "மொழியைத் தேர்ந்தெடுக்கவும்",
         "helpline_banner": "24/7 உதவி: டெலி-மானஸ் 14416 | கிசான் கால் சென்டர் 1800-180-1551",
-        "run_agent": "🚀 3-படி கிசான் கவாச் பரிசோதனையை இயக்கு",
-        "run_custom": "🧪 தனிப்பயன் சூழ்நிலையை மதிப்பிடு",
-        "olostep_key": "OLOSTEP_API_KEY (விரும்பினால்)",
-        "olostep_toggle": "Olostep மூலம் நேரடி வலைத் தகவலைப் பெறு (கிரெடிட் பயன்படுத்தப்படும்)",
+        "run_agent": "🚀 உதவி மற்றும் திட்ட விவரங்களைப் பார்க்கவும்",
+        "run_custom": "🧪 தனிப்பயன் சூழ்நிலையை சரிபார்க்கவும்",
+        "olostep_toggle": "புதிய ஆன்லைன் திட்டம் & சந்தை தகவல்களைப் பெறுக (கிரெடிட் பயன்படுத்தப்படும்)",
         "region_note": "குறிப்பு: தற்போதைய திட்ட விதிகள் மகாராஷ்டிரா/இந்தியாவுக்கானவை; அவசர எண்கள் பிராந்தியத்திற்கு ஏற்ப மாறுபடலாம்.",
-        "live_web_heading": "🌐 நேரடி வலைத் தகவல் (Olostep)",
+        "live_web_heading": "🌐 புதிய இணையத் தகவல்",
     },
     "te": {
         "app_title": "🌾 కిసాన్ కవచ్ — రైతు సంక్షోభ గుర్తింపు & సహాయ ఏజెంట్",
         "subtitle": "మానవ పర్యవేక్షణతో సంక్షోభ అంచనా, పథకాల సమాచారం & సహాయం (ప్రోటోటైప్)",
         "language_label": "భాషను ఎంచుకోండి",
         "helpline_banner": "24/7 సహాయం: టెలి-మానస్ 14416 | కిసాన్ కాల్ సెంటర్ 1800-180-1551",
-        "run_agent": "🚀 3-దశల కిసాన్ కవచ్ అంచనాను అమలు చేయండి",
-        "run_custom": "🧪 అనుకూల పరిస్థితిని అంచనా వేయండి",
-        "olostep_key": "OLOSTEP_API_KEY (ఐచ్ఛికం)",
-        "olostep_toggle": "Olostep ద్వారా ప్రత్యక్ష వెబ్ సమాచారం పొందండి (క్రెడిట్స్ ఉపయోగిస్తుంది)",
+        "run_agent": "🚀 సహాయం మరియు పథకాల వివరాలు చూడండి",
+        "run_custom": "🧪 అనుకూల పరిస్థితిని తనిఖీ చేయండి",
+        "olostep_toggle": "తాజా ఆన్‌లైన్ పథకం & మార్కెట్ సమాచారం పొందండి (క్రెడిట్స్ ఉపయోగిస్తుంది)",
         "region_note": "గమనిక: ప్రస్తుత పథక నియమాలు మహారాష్ట్ర/భారత్ కోసం రూపొందించబడ్డాయి.",
-        "live_web_heading": "🌐 ప్రత్యక్ష వెబ్ సమాచారం (Olostep)",
+        "live_web_heading": "🌐 తాజా వెబ్ సమాచారం",
     },
     "kn": {
         "app_title": "🌾 ಕಿಸಾನ್ ಕವಚ — ರೈತ ಸಂಕಷ್ಟ ಗುರುತಿಸುವಿಕೆ ಮತ್ತು ನೆರವು ಏಜೆಂಟ್",
         "subtitle": "ಮಾನವ ಮೇಲ್ವಿಚಾರಣೆಯೊಂದಿಗೆ ಸಂಕಷ್ಟ ಮೌಲ್ಯಮಾಪನ ಮತ್ತು ಯೋಜನೆ ಮಾರ್ಗದರ್ಶನ (ಮಾದರಿ)",
         "language_label": "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
         "helpline_banner": "24/7 ಸಹಾಯ: ಟೆಲಿ-ಮಾನಸ್ 14416 | ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್ 1800-180-1551",
-        "run_agent": "🚀 3-ಹಂತದ ಕಿಸಾನ್ ಕವಚ ವಿಶ್ಲೇಷಣೆ ಚಲಾಯಿಸಿ",
-        "run_custom": "🧪 ಕಸ್ಟಮ್ ಸನ್ನಿವೇಶವನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಿ",
-        "olostep_key": "OLOSTEP_API_KEY (ಐಚ್ఛಿಕ)",
-        "olostep_toggle": "Olostep ಮೂಲಕ ಲೈವ್ ವೆಬ್ ಮಾಹಿತಿ ಪಡೆಯಿರಿ (ಕ್ರೆಡಿಟ್ ಬಳಸುತ್ತದೆ)",
+        "run_agent": "🚀 ನೆರವು ಮತ್ತು ಯೋಜನೆ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
+        "run_custom": "🧪 ಕಸ್ಟಮ್ ಸನ್ನಿವೇಶವನ್ನು ಪರಿಶೀಲಿಸಿ",
+        "olostep_toggle": "ಇತ್ತೀಚಿನ ಆನ್‌ಲೈನ್ ಯೋಜನೆ ಮತ್ತು ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ ಪಡೆಯಿರಿ (ಕ್ರೆಡಿಟ್ ಬಳಸುತ್ತದೆ)",
         "region_note": "ಗಮನಿಸಿ: ಪ್ರಸ್ತುತ ಯೋಜನಾ ನಿಯಮಗಳು ಮಹಾರಾಷ್ಟ್ರ/ಭಾರತಕ್ಕೆ ಸಂಬಂಧಿಸಿವೆ.",
-        "live_web_heading": "🌐 ಲೈವ್ ವೆಬ್ ಮಾಹಿತಿ (Olostep)",
+        "live_web_heading": "🌐 ಇತ್ತೀಚಿನ ವೆಬ್ ಮಾಹಿತಿ",
     },
     "bn": {
         "app_title": "🌾 কিষাণ কবচ — কৃষক সংকট শনাক্তকরণ ও সহায়তা এজেন্ট",
         "subtitle": "মানব তত্ত্বাবধানে সংকট মূল্যায়ন, প্রকল্প নির্দেশিকা ও সহায়তা (প্রোটোটাইপ)",
         "language_label": "ভাষা নির্বাচন করুন",
         "helpline_banner": "২৪/৭ সহায়তা: টেলি-মানস ১৪৪১৬ | কিষাণ কল সেন্টার ১৮০০-১৮০-১৫৫১",
-        "run_agent": "🚀 ৩-ধাপের কিষাণ কবচ বিশ্লেষণ চালান",
-        "run_custom": "🧪 কাস্টম পরিস্থিতি মূল্যায়ন করুন",
-        "olostep_key": "OLOSTEP_API_KEY (ঐচ্ছিক)",
-        "olostep_toggle": "Olostep থেকে লাইভ ওয়েব তথ্য নিন (ক্রেডিট ব্যবহার করে)",
+        "run_agent": "🚀 সহায়তা ও প্রকল্পের তথ্য দেখুন",
+        "run_custom": "🧪 কাস্টম পরিস্থিতি যাচাই করুন",
+        "olostep_toggle": "সর্বশেষ অনলাইন প্রকল্প ও বাজার তথ্য নিন (ক্রেডিট ব্যবহার করে)",
         "region_note": "দ্রষ্টব্য: বর্তমান প্রকল্পের নিয়মাবলী মহারাষ্ট্র/ভারতের জন্য প্রযোজ্য।",
-        "live_web_heading": "🌐 লাইভ ওয়েব তথ্য (Olostep)",
+        "live_web_heading": "🌐 সর্বশেষ ওয়েব তথ্য",
     },
     "gu": {
         "app_title": "🌾 કિસાન કવચ — ખેડૂત સંકટ ઓળખ અને સહાય એજન્ટ",
         "subtitle": "માનવ દેખરેખ સાથે સંકટ મૂલ્યાંકન, યોજના માર્ગદર્શન અને સહાય (પ્રોટોટાઇપ)",
         "language_label": "ભાષા પસંદ કરો",
         "helpline_banner": "24/7 સહાય: ટેલી-માનસ 14416 | કિસાન કૉલ સેન્ટર 1800-180-1551",
-        "run_agent": "🚀 3-તબક્કાની કિસાન કવચ તપાસ ચલાવો",
-        "run_custom": "🧪 કસ્ટમ પરિસ્થિતિ તપાસો",
-        "olostep_key": "OLOSTEP_API_KEY (વૈકલ્પિક)",
-        "olostep_toggle": "Olostep દ્વારા લાઇવ વેબ માહિતી મેળવો (ક્રેડિટ વાપરે છે)",
+        "run_agent": "🚀 સહાય અને યોજના વિગતો તપાસો",
+        "run_custom": "🧪 કસ્ટમ પરિસ્થિતિ ચકાસો",
+        "olostep_toggle": "તાજેતરની ઓનલાઇન યોજના અને બજાર માહિતી મેળવો (ક્રેડિટ વાપરે છે)",
         "region_note": "નોંધ: વર્તમાન યોજના નિયમો મહારાષ્ટ્ર/ભારત માટે છે.",
-        "live_web_heading": "🌐 લાઇવ વેબ માહિતી (Olostep)",
+        "live_web_heading": "🌐 તાજેતરની વેબ માહિતી",
     },
     "es": {
         "app_title": "🌾 Kisan Kavach — Agente de Detección de Estrés y Apoyo Agrícola",
         "subtitle": "Evaluación de estrés con supervisión humana, orientación de ayudas y apoyo (Prototipo)",
         "language_label": "Seleccionar idioma",
         "helpline_banner": "Apoyo 24/7: Tele-MANAS 14416 | Kisan Call Center 1800-180-1551 (India)",
-        "run_agent": "🚀 Ejecutar Agente Kisan Kavach (3 pasos)",
-        "run_custom": "🧪 Evaluar Escenario Personalizado",
-        "olostep_key": "OLOSTEP_API_KEY (Opcional)",
-        "olostep_toggle": "Obtener datos web en vivo con Olostep (usa créditos)",
+        "run_agent": "🚀 Ver Opciones de Apoyo y Ayudas",
+        "run_custom": "🧪 Evaluar Situación Personalizada",
+        "olostep_toggle": "Buscar actualizaciones web recientes (usa créditos)",
         "region_note": "Nota: Las reglas de esquemas actuales corresponden a Maharashtra/India; verifique las líneas de emergencia locales en su país.",
-        "live_web_heading": "🌐 Datos Web en Vivo (Olostep)",
+        "live_web_heading": "🌐 Actualizaciones Web Recientes",
     },
 }
 
@@ -144,15 +135,29 @@ def t(lang_code: str, key: str) -> str:
     return UI_TEXT.get(lang_code, UI_TEXT["en"]).get(key, UI_TEXT["en"].get(key, key))
 
 
+def get_secret_or_env(name: str) -> str | None:
+    """Reads an API key from Streamlit Secrets first, then environment variables."""
+    try:
+        if name in st.secrets and st.secrets[name]:
+            val = str(st.secrets[name]).strip()
+            if val:
+                os.environ[name] = val
+                return val
+    except Exception:
+        pass
+    env_val = (os.getenv(name) or "").strip()
+    return env_val or None
+
+
 def render_live_web_context(live_ctx: dict, lang_code: str) -> None:
-    """Renders Olostep live web grounding results or offline fallback cleanly."""
+    """Renders live web grounding results or offline fallback cleanly."""
     st.markdown(f"#### {t(lang_code, 'live_web_heading')}")
     if live_ctx.get("live"):
-        st.success("Live web context fetched via Olostep")
+        st.success("Fresh web context loaded")
         if live_ctx.get("summary"):
             st.markdown(live_ctx["summary"])
     else:
-        st.info(live_ctx.get("summary", "Offline/curated rules active."))
+        st.info(live_ctx.get("summary", "Offline/curated guidance active."))
 
     for src in live_ctx.get("sources") or []:
         url = src.get("url") if isinstance(src, dict) else getattr(src, "url", None)
@@ -172,7 +177,10 @@ selected_lang_label = st.selectbox(
 )
 lang_code = SUPPORTED_LANGUAGES[selected_lang_label]
 
-# Sidebar: Guardrails, Optional Gemini & Olostep API Keys
+gemini_key = get_secret_or_env("GEMINI_API_KEY")
+olostep_key = get_secret_or_env("OLOSTEP_API_KEY")
+
+# Clean Sidebar: Guardrails, Optional Live Lookup Toggle & Helplines
 with st.sidebar:
     st.header("🛡️ Ethical & DPDP Guardrails")
     st.info(
@@ -183,32 +191,11 @@ with st.sidebar:
     )
 
     st.divider()
-    st.subheader("🔑 Optional API Keys")
-    user_api_key = st.text_input(
-        "GEMINI_API_KEY (Optional)",
-        type="password",
-        help="Leave blank to run with deterministic offline RAG & multilingual templates.",
-    )
-    if user_api_key:
-        os.environ["GEMINI_API_KEY"] = user_api_key
-        st.success("Gemini API enabled for live synthesis.")
-    else:
-        st.caption("Gemini: running in deterministic offline-safe mode.")
-
-    olostep_api_key = st.text_input(
-        t(lang_code, "olostep_key"),
-        type="password",
-        help="Used only when live web lookup is checked; falls back safely to curated rules.",
-    )
     use_olostep_live = st.checkbox(
         t(lang_code, "olostep_toggle"),
         value=False,
-        help="Keep unchecked while adjusting sliders so you conserve your 500 credits.",
+        help="Keep unchecked while adjusting sliders so you conserve web credits.",
     )
-    if olostep_api_key and use_olostep_live:
-        st.success("Olostep live web lookup armed.")
-    else:
-        st.caption("Olostep: offline/curated rules active.")
 
     st.divider()
     st.markdown(
@@ -261,7 +248,7 @@ with tab1:
     )
 
     if st.button(t(lang_code, "run_agent"), type="primary", key="run_cohort"):
-        effective_olostep_key = olostep_api_key if use_olostep_live else None
+        effective_olostep_key = olostep_key if use_olostep_live else None
 
         st.markdown("### Step 1: ICAR-CRIDA Distress Risk Scoring")
         s1_c1, s1_c2, s1_c3 = st.columns(3)
@@ -276,7 +263,7 @@ with tab1:
         step2_res = run_step2_scheme_action(
             assessment,
             olostep_api_key=effective_olostep_key,
-            gemini_api_key=user_api_key or None,
+            gemini_api_key=gemini_key,
         )
         st.info(step2_res.ai_guidance_note)
         render_live_web_context(step2_res.live_web_context, lang_code)
@@ -336,7 +323,7 @@ with tab2:
     )
 
     if st.button(t(lang_code, "run_custom"), type="primary", key="run_custom"):
-        effective_olostep_key = olostep_api_key if use_olostep_live else None
+        effective_olostep_key = olostep_key if use_olostep_live else None
 
         custom_record = {
             "farmer_id": "FK-SIM-999",
@@ -355,7 +342,7 @@ with tab2:
         s2_custom = run_step2_scheme_action(
             custom_assessment,
             olostep_api_key=effective_olostep_key,
-            gemini_api_key=user_api_key or None,
+            gemini_api_key=gemini_key,
         )
         s3_custom = run_step3_crisis_router(custom_assessment, custom_msg)
 
