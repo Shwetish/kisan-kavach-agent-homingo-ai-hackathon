@@ -1,65 +1,70 @@
+from __future__ import annotations
+
 import os
-from typing import Any, Dict, Optional
-
-try:
-    from olostep import Olostep
-except ImportError:
-    Olostep = None
+from typing import Any
 
 
-def fetch_live_agri_context(
-    crop: str,
+def fetch_live_scheme_and_mandi_context(
     district: str,
-    scheme_hint: str,
-    api_key: Optional[str] = None,
-) -> Dict[str, Any]:
+    crop: str,
+    api_key: str | None = None,
+) -> dict[str, Any]:
     """
-    Fetches live web context using Olostep when an API key is provided.
-    Falls back safely when no key is entered or if a network/API error occurs.
+    Fetches live scheme & mandi context via Olostep when an API key is explicitly passed.
+    Falls back cleanly to curated offline guidance so zero credits are spent when unchecked.
     """
-    key = (api_key or os.getenv("OLOSTEP_API_KEY") or "").strip()
-    if not key or Olostep is None:
-        return {
-            "enabled": False,
-            "live": False,
-            "summary": "Offline/curated rules active (no Olostep API key entered).",
-            "sources": [],
-        }
+    key = (api_key or "").strip()
+    offline_fallback: dict[str, Any] = {
+        "live": False,
+        "summary": (
+            f"Offline/curated Maharashtra guidance active for {crop} in {district}. "
+            "Check PMFBY (72-hour crop loss reporting via 14447), PM-KISAN e-KYC, "
+            "and local APMC/e-NAM mandi bulletins with a Krishi Sevak."
+        ),
+        "sources": [
+            {"title": "PMFBY Official Portal", "url": "https://pmfby.gov.in/"},
+            {"title": "PM-KISAN Portal", "url": "https://pmkisan.gov.in/"},
+            {"title": "e-NAM National Agriculture Market", "url": "https://enam.gov.in/"},
+        ],
+    }
 
-    task = (
-        f"Provide a concise, factual update for a farmer in {district}, Maharashtra "
-        f"growing {crop} regarding {scheme_hint} and current mandi/relief information."
-    )
+    if not key:
+        return offline_fallback
 
     try:
+        from olostep import Olostep
+
         client = Olostep(api_key=key)
-        res = client.answers.create(task=task)
+        query = (
+            f"Latest Maharashtra government agricultural relief scheme PMFBY compensation "
+            f"and {crop} mandi market update for {district} district"
+        )
+        result = client.answers.create(task=query)
+        answer_text = (
+            getattr(result, "answer", None)
+            or getattr(result, "result", None)
+            or getattr(result, "text", None)
+            or str(result)
+        ).strip()
 
-        answer_text = getattr(res, "answer", None)
-        if not answer_text and getattr(res, "result", None):
-            answer_text = getattr(res.result, "answer", None) or getattr(res.result, "json_content", None)
+        raw_sources = getattr(result, "sources", None) or []
+        sources: list[dict[str, str]] = []
+        for s in raw_sources[:4]:
+            if isinstance(s, dict):
+                sources.append({"title": s.get("title") or s.get("url", "Source"), "url": s.get("url", "")})
+            else:
+                url = getattr(s, "url", "")
+                title = getattr(s, "title", None) or url
+                if url:
+                    sources.append({"title": title, "url": url})
 
-        sources = list(getattr(res, "sources", None) or getattr(getattr(res, "result", None), "sources", None) or [])
-
-        if not answer_text or not str(answer_text).strip():
-            return {
-                "enabled": True,
-                "live": False,
-                "summary": "Live lookup returned no update; using built-in curated rules.",
-                "sources": sources[:3],
-            }
+        if not sources:
+            sources = offline_fallback["sources"]
 
         return {
-            "enabled": True,
             "live": True,
-            "summary": str(answer_text).strip(),
-            "sources": sources[:3],
+            "summary": answer_text or offline_fallback["summary"],
+            "sources": sources,
         }
-
-    except Exception as exc:
-        return {
-            "enabled": True,
-            "live": False,
-            "summary": f"Offline fallback active (Olostep unavailable: {type(exc).__name__}).",
-            "sources": [],
-        }
+    except Exception:
+        return offline_fallback
