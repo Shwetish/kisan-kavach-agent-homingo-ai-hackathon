@@ -50,6 +50,7 @@ def _generate_gemini_guidance(
     matched_schemes: list[dict[str, str]],
     live_web_context: dict[str, Any],
     gemini_api_key: str | None = None,
+    target_language: str = "English",
 ) -> str:
     key = (gemini_api_key or os.getenv("GEMINI_API_KEY") or "").strip()
     district = assessment.get("district", "Maharashtra")
@@ -73,9 +74,10 @@ def _generate_gemini_guidance(
         scheme_names = ", ".join(s["name"] for s in matched_schemes)
         web_snippet = live_web_context.get("summary", "")
         prompt = (
-            "You are Kisan Kavach, a careful agricultural relief assistant for Indian farmers and field workers. "
-            "Write a clear, empathetic 3-sentence draft action summary using ONLY the facts below. "
-            "Do not invent payout amounts, do not give medical advice, and remind the user that a human officer must verify before submission.\n"
+            f"You are Kisan Kavach, a warm, clear agricultural relief assistant for Indian farmers. "
+            f"Write your ENTIRE response in simple, easy-to-read {target_language}. "
+            "Write a helpful 3-sentence draft action summary using ONLY the facts below. "
+            "Do not invent payout amounts, do not give medical advice, and remind the farmer that a Krishi Sevak or human officer must verify before submission.\n"
             f"- District: {district}\n"
             f"- Crop: {crop}\n"
             f"- Distress Score: {score}/100 ({risk})\n"
@@ -96,6 +98,7 @@ def run_step2_scheme_action(
     assessment: dict[str, Any],
     olostep_api_key: str | None = None,
     gemini_api_key: str | None = None,
+    target_language: str = "English",
 ) -> Step2SchemeResult:
     risk = str(assessment.get("risk_level", "Low"))
     crop_loss = float(assessment.get("crop_loss_pct", 0) or 0)
@@ -133,6 +136,7 @@ def run_step2_scheme_action(
         matched_schemes=matched,
         live_web_context=live_ctx,
         gemini_api_key=gemini_api_key,
+        target_language=target_language,
     )
 
     return Step2SchemeResult(
