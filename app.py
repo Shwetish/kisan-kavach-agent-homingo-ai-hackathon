@@ -32,7 +32,7 @@ INSTANT_DICT: dict[str, dict[str, str]] = {
         "Kisan Kavach — Proactive Farmer Distress & Relief Agent": "किसान कवच — शेतकरी तणाव ओळख व मदत प्रणाली",
         "Human-in-the-loop distress triage, scheme guidance & crisis support (Prototype)": "मानवी देखरेखीखाली तणाव तपासणी, योजना मार्गदर्शन व मदत प्रणाली (नमुना आवृत्ती)",
         "Homingo Hack Days (Track: Agents — Statement A3)": "होमिंगो हॅक डेज (ट्रॅक: एजंट्स — स्टेटमेंट A3)",
-        "Modeled on ICAR-CRIDA's Farmers Distress Index": "ICAR-CRIDA शेतकरी तणाव निर्देशांकावर आधारित",
+        "Modeled on ICAR-CRIDA Farmers Distress Index": "ICAR-CRIDA शेतकरी तणाव निर्देशांकावर आधारित",
         "24/7 Support: Tele-MANAS 14416 (Mental Health) | Kisan Call Center 1800-180-1551": "२४x७ मदत: टेली-मानस १४४१६ (मानसिक आरोग्य) | किसान कॉल सेंटर १८००-१८०-१५५१",
         "Note: Current scheme rules are tailored to Maharashtra/India; crisis numbers shown apply to India unless localized.": "नोंद: सद्य योजना नियम महाराष्ट्र/भारतासाठी आहेत; आपत्कालीन क्रमांक भारतासाठी लागू आहेत.",
         "Ethical & DPDP Guardrails": "नैतिक व DPDP सुरक्षितता नियम",
@@ -98,7 +98,7 @@ INSTANT_DICT: dict[str, dict[str, str]] = {
         "Kisan Kavach — Proactive Farmer Distress & Relief Agent": "किसान कवच — किसान संकट पहचान व सहायता एजेंट",
         "Human-in-the-loop distress triage, scheme guidance & crisis support (Prototype)": "मानवी निगरानी के साथ संकट आकलन, योजना मार्गदर्शन और सहायता (प्रोटोटाइप)",
         "Homingo Hack Days (Track: Agents — Statement A3)": "होमिंगो हैक डेज (ट्रैक: एजेंट्स — स्टेटमेंट A3)",
-        "Modeled on ICAR-CRIDA's Farmers Distress Index": "ICAR-CRIDA किसान संकट सूचकांक पर आधारित",
+        "Modeled on ICAR-CRIDA Farmers Distress Index": "ICAR-CRIDA किसान संकट सूचकांक पर आधारित",
         "24/7 Support: Tele-MANAS 14416 (Mental Health) | Kisan Call Center 1800-180-1551": "24/7 सहायता: टेली-मानस 14416 (मानसिक स्वास्थ्य) | किसान कॉल सेंटर 1800-180-1551",
         "Note: Current scheme rules are tailored to Maharashtra/India; crisis numbers shown apply to India unless localized.": "नोट: वर्तमान योजना नियम महाराष्ट्र/भारत के लिए हैं; आपातकालीन नंबर भारत के लिए लागू हैं।",
         "Ethical & DPDP Guardrails": "नैतिक व DPDP सुरक्षा नियम",
@@ -290,7 +290,7 @@ st.title(f"🌾 {tr('Kisan Kavach — Proactive Farmer Distress & Relief Agent',
 st.caption(
     f"{tr('Human-in-the-loop distress triage, scheme guidance & crisis support (Prototype)', lang_code, target_language)} | "
     f"{tr('Homingo Hack Days (Track: Agents — Statement A3)', lang_code, target_language)} | "
-    f"{tr(\"Modeled on ICAR-CRIDA's Farmers Distress Index\", lang_code, target_language)}"
+    f"{tr('Modeled on ICAR-CRIDA Farmers Distress Index', lang_code, target_language)}"
 )
 st.warning(
     f"📞 **{tr('24/7 Support: Tele-MANAS 14416 (Mental Health) | Kisan Call Center 1800-180-1551', lang_code, target_language)}**"
