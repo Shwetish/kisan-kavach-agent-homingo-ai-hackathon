@@ -48,6 +48,6 @@ kisan-kavach-agent/
 └── README.md                 # Project documentation & guardrails
 
 ## Demo & Presentation
-* **Demo Video:** [Watch Kisan Kavach Demo on Google Drive](https://drive.google.com/file/d/1ym0WH1Blnc71rpQYcfvaHX1yvR4chw1S/view?usp=drive_link)
-* **Presentation Deck:** [Kisan_Kavach_Presentation.pptx](./Kisan_Kavach_Presentation.pptx)
-* **Live App:** https://kisan-kavach-agent-homingo-ai-hackathon-gmhkp3qlvzuh2azstgkqp7c.streamlit.app
+* **Demo Video:** [Watch Kisan Kavach Demo on Google Drive](https://drive.google.com/file/d/1bQ28LEtCkpSzepLcK9Wmj_eQ3nuVBd36/view?usp=drive_link)
+* **Presentation Deck:** [https://docs.google.com/presentation/d/1HSFSh4ixKnOn7AteUhI9N8GddoS-7WM4/edit?usp=sharing&ouid=104885959806931216027&rtpof=true&sd=true]
+* **Live App:**[https://kisan-kavach-agent-homingo-ai-hackathon-gmhkp3qlvzuh2azstgkp7c.streamlit.app/]
