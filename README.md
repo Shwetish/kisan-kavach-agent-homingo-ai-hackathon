@@ -46,3 +46,8 @@ kisan-kavach-agent/
 ├── app.py                    # Interactive Streamlit dashboard orchestrating Steps 1–3
 ├── requirements.txt          # Python dependencies
 └── README.md                 # Project documentation & guardrails
+
+## Demo & Presentation
+* **Demo Video:** [Watch Kisan Kavach Demo on Google Drive](https://drive.google.com/file/d/1ym0WH1Blnc71rpQYcfvaHX1yvR4chw1S/view?usp=drive_link)
+* **Presentation Deck:** [Kisan_Kavach_Presentation.pptx](./Kisan_Kavach_Presentation.pptx)
+* **Live App:** https://kisan-kavach-agent-homingo-ai-hackathon-gmhkp3qlvzuh2azstgkqp7c.streamlit.app
