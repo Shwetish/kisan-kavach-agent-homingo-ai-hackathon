@@ -215,14 +215,31 @@ def tr(text: str, lang_code: str, target_language: str) -> str:
     return _gemini_translate(text, target_language)
 
 
+def _translate_helpline_rows(helplines: list | None, lang_code: str, target_language: str) -> list[dict]:
+    if not helplines:
+        return []
+    translated_rows: list[dict] = []
+    for item in helplines:
+        if isinstance(item, dict):
+            translated_rows.append({
+                tr(str(k), lang_code, target_language): (
+                    v if str(k).lower() in {"number", "phone", "helpline_number"} else tr(str(v), lang_code, target_language)
+                )
+                for k, v in item.items()
+            })
+        else:
+            translated_rows.append({"Helpline": tr(str(item), lang_code, target_language)})
+    return translated_rows
+
+
 def render_live_web_context(live_ctx: dict, lang_code: str, target_language: str) -> None:
     st.markdown(f"#### 🌐 {tr('Latest Web Updates', lang_code, target_language)}")
     if live_ctx.get("live"):
         st.success(tr("Fresh web context loaded", lang_code, target_language))
         if live_ctx.get("summary"):
-            st.markdown(live_ctx["summary"])
+            st.markdown(tr(str(live_ctx["summary"]), lang_code, target_language))
     else:
-        st.info(tr(live_ctx.get("summary", "Offline/curated guidance active."), lang_code, target_language))
+        st.info(tr(str(live_ctx.get("summary", "Offline/curated guidance active.")), lang_code, target_language))
 
     for src in live_ctx.get("sources") or []:
         url = src.get("url") if isinstance(src, dict) else getattr(src, "url", None)
@@ -336,7 +353,7 @@ with tab1:
             tr("YES" if assessment["triggers_crisis_escalation"] else "NO", lang_code, target_language),
         )
         st.write(f"**{tr('Rationale:', lang_code, target_language)}** {tr(str(assessment['rationale']), lang_code, target_language)}")
-        drivers_translated = ", ".join(tr(d, lang_code, target_language) for d in assessment["primary_drivers"])
+        drivers_translated = ", ".join(tr(str(d), lang_code, target_language) for d in assessment["primary_drivers"])
         st.write(f"**{tr('Primary Stress Drivers:', lang_code, target_language)}** {drivers_translated}")
 
         st.markdown("---")
@@ -345,16 +362,15 @@ with tab1:
             assessment,
             olostep_api_key=effective_olostep_key,
             gemini_api_key=gemini_key,
-            target_language=target_language,
         )
-        st.info(step2_res.ai_guidance_note)
+        st.info(tr(str(step2_res.ai_guidance_note), lang_code, target_language))
         render_live_web_context(step2_res.live_web_context, lang_code, target_language)
 
         for scheme in step2_res.matched_schemes:
-            with st.expander(f"✅ {tr(scheme['name'], lang_code, target_language)} ({scheme['scheme_id']})", expanded=True):
-                st.write(f"**{tr('Eligibility:', lang_code, target_language)}** {tr(scheme['eligibility_summary'], lang_code, target_language)}")
-                st.write(f"**{tr('Benefit:', lang_code, target_language)}** {tr(scheme['benefit_summary'], lang_code, target_language)}")
-                st.write(f"**{tr('Action Window:', lang_code, target_language)}** {tr(scheme['action_window'], lang_code, target_language)}")
+            with st.expander(f"✅ {tr(str(scheme['name']), lang_code, target_language)} ({scheme['scheme_id']})", expanded=True):
+                st.write(f"**{tr('Eligibility:', lang_code, target_language)}** {tr(str(scheme['eligibility_summary']), lang_code, target_language)}")
+                st.write(f"**{tr('Benefit:', lang_code, target_language)}** {tr(str(scheme['benefit_summary']), lang_code, target_language)}")
+                st.write(f"**{tr('Action Window:', lang_code, target_language)}** {tr(str(scheme['action_window']), lang_code, target_language)}")
                 st.write(f"**{tr('Official Portal:', lang_code, target_language)}** {scheme['official_portal']}")
 
         st.write(f"**{tr('DPDP-Safe Draft Claim Checklist (Requires Human Verification):', lang_code, target_language)}**")
@@ -363,8 +379,8 @@ with tab1:
         st.markdown("---")
         st.markdown(f"### {tr('Step 3: Human Escalation & Multilingual Helpline Routing', lang_code, target_language)}")
         step3_res = run_step3_crisis_router(assessment, farmer_note)
-        support_msg = tr(step3_res.supportive_farmer_message, lang_code, target_language)
-        priority_lbl = tr(step3_res.escalation_priority, lang_code, target_language)
+        support_msg = tr(str(step3_res.supportive_farmer_message), lang_code, target_language)
+        priority_lbl = tr(str(step3_res.escalation_priority), lang_code, target_language)
 
         if step3_res.crisis_detected:
             st.error(f"🚨 **{priority_lbl}** | {tr('Selected Language:', lang_code, target_language)} **{target_language}**")
@@ -376,7 +392,9 @@ with tab1:
         h_col1, h_col2 = st.columns(2)
         with h_col1:
             st.write(f"**{tr('Verified Human Helplines:', lang_code, target_language)}**")
-            st.table(pd.DataFrame(step3_res.verified_helplines))
+            translated_helplines = _translate_helpline_rows(step3_res.verified_helplines, lang_code, target_language)
+            if translated_helplines:
+                st.table(pd.DataFrame(translated_helplines))
         with h_col2:
             st.write(f"**{tr('Simulated Krishi Sevak Alert (Sandbox Only):', lang_code, target_language)}**")
             st.json(step3_res.simulated_krishi_sevak_alert)
@@ -423,16 +441,15 @@ with tab2:
             custom_assessment,
             olostep_api_key=effective_olostep_key,
             gemini_api_key=gemini_key,
-            target_language=target_language,
         )
         s3_custom = run_step3_crisis_router(custom_assessment, custom_msg)
-        custom_support = tr(s3_custom.supportive_farmer_message, lang_code, target_language)
+        custom_support = tr(str(s3_custom.supportive_farmer_message), lang_code, target_language)
 
         st.metric(
             tr("Computed Distress Score", lang_code, target_language),
             f"{custom_assessment['distress_score']} / 100 ({tr(str(custom_assessment['risk_level']), lang_code, target_language)})",
         )
-        st.info(s2_custom.ai_guidance_note)
+        st.info(tr(str(s2_custom.ai_guidance_note), lang_code, target_language))
         render_live_web_context(s2_custom.live_web_context, lang_code, target_language)
 
         if s3_custom.crisis_detected:
